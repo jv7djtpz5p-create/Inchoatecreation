@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inchoate • Art Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f0c0a;
+      color: #e8d5b8;
+    }
+    header {
+      background: #1a1410;
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      border-bottom: 3px solid #5c4033;
+    }
+    h1 {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 3.2rem;
+      margin: 0;
+      letter-spacing: 4px;
+      color: #d4af37;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      margin: 0.8rem 0 0;
+      opacity: 0.85;
+      letter-spacing: 2px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 2.5rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .art-card {
+      background: #1a1410;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      transition: all 0.4s ease;
+      border: 1px solid #5c4033;
+    }
+    .art-card:hover {
+      transform: scale(1.04) translateY(-10px);
+      box-shadow: 0 15px 35px rgba(92, 64, 51, 0.5);
+    }
+    .art-card img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+    }
+    .info {
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.45rem;
+      margin: 0 0 0.4rem;
+      color: #e8d5b8;
+    }
+    .artist {
+      font-size: 1rem;
+      color: #b89778;
+      letter-spacing: 1px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 12, 10, 0.97);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border: 3px solid #5c4033;
+      border-radius: 6px;
+    }
+    .close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: #d4af37;
+      font-size: 48px;
+      cursor: pointer;
+      font-family: serif;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Inchoate</h1>
+    <p class="subtitle">A GALLERY OF VISIONS</p>
+  </header>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="modal" id="modal">
+    <span class="close" onclick="closeModal()">×</span>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <script>
+    const artworks = [
+      { title: "IMG-0972", artist: "Inchoate", image: "https://i.postimg.cc/dDcD0Jsb/IMG-0972.jpg" },
+      { title: "IMG-0973", artist: "Inchoate", image: "https://i.postimg.cc/5jWjtf4Z/IMG-0973.jpg" },
+      { title: "IMG-0974", artist: "Inchoate", image: "https://i.postimg.cc/9zHzfcmK/IMG-0974.jpg" },
+      { title: "IMG-0975", artist: "Inchoate", image: "https://i.postimg.cc/CdpdKwhQ/IMG-0975.jpg" },
+      { title: "IMG-0976", artist: "Inchoate", image: "https://i.postimg.cc/CdpdKwhr/IMG-0976.jpg" },
+      { title: "IMG-0977", artist: "Inchoate", image: "https://i.postimg.cc/1414zymY/IMG-0977.jpg" },
+      { title: "IMG-0978", artist: "Inchoate", image: "https://i.postimg.cc/mhWhrTLn/IMG-0978.jpg" },
+      { title: "IMG-0979", artist: "Inchoate", image: "https://i.postimg.cc/K4h4YmG9/IMG-0979.jpg" }
+    ];
+
+    const gallery = document.getElementById('gallery');
+
+    artworks.forEach(art => {
+      const card = document.createElement('div');
+      card.className = 'art-card';
+      card.innerHTML = `
+        <img src="${art.image}" alt="${art.title}" onclick="openModal('${art.image}', '${art.title}', '${art.artist}')">
+        <div class="info">
+          <h3 class="title">${art.title}</h3>
+          <p class="artist">— ${art.artist} —</p>
+        </div>
+      `;
+      gallery.appendChild(card);
+    });
+
+    function openModal(imgSrc, title, artist) {
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <img src="${imgSrc}" alt="${title}">
+        <div style="margin-top:20px; color:#e8d5b8;">
+          <h2 style="font-family:'UnifrakturMaguntia',cursive; font-size:2rem; margin:10px 0;">${title}</h2>
+          <p style="font-size:1.1rem; opacity:0.9;">— ${artist} —</p>
+        </div>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
